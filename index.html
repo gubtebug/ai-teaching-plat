@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 智能教学辅助平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">AI 学堂</span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">×</button>
+            </div>
+
+            <!-- 科目选择 -->
+            <div class="subject-section">
+                <h3 class="section-title">📚 选择科目</h3>
+                <div class="subject-grid" id="subjectGrid">
+                    <button class="subject-btn active" data-subject="general">🌟 通用</button>
+                    <button class="subject-btn" data-subject="math">📐 数学</button>
+                    <button class="subject-btn" data-subject="physics">⚡ 物理</button>
+                    <button class="subject-btn" data-subject="chemistry">🧪 化学</button>
+                    <button class="subject-btn" data-subject="english">📖 英语</button>
+                    <button class="subject-btn" data-subject="chinese">✍️ 语文</button>
+                </div>
+            </div>
+
+            <!-- 复习回顾入口 -->
+            <div class="review-section">
+                <button class="review-btn" id="openReview">
+                    <span class="review-icon">🧠</span>
+                    <span>复习回顾</span>
+                </button>
+                <p class="review-hint">基于历史学习生成复习题</p>
+            </div>
+
+            <!-- 历史记录 -->
+            <div class="history-section">
+                <h3 class="section-title">📋 历史记录</h3>
+                <div class="history-list" id="historyList">
+                    <p class="empty-hint">暂无历史记录</p>
+                </div>
+                <button class="clear-history-btn" id="clearHistory">清空历史</button>
+            </div>
+
+            <!-- 统计数据 -->
+            <div class="stats-section">
+                <h3 class="section-title">📊 学习统计</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalQuestions">0</div>
+                        <div class="stat-label">提问次数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalKnowledgePoints">0</div>
+                        <div class="stat-label">知识点数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalReviews">0</div>
+                        <div class="stat-label">复习次数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="correctRate">0%</div>
+                        <div class="stat-label">正确率</div>
+                    </div>
+                </div>
+                <div class="subject-stats" id="subjectStats">
+                    <div class="subject-stat">
+                        <span class="subject-name">最常问科目：</span>
+                        <span class="subject-value" id="topSubject">-</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="top-bar">
+                <button class="menu-btn" id="menuBtn">☰</button>
+                <h1 class="page-title">AI 智能教学辅助平台</h1>
+                <div class="top-actions">
+                    <button class="theme-btn" id="themeBtn" title="切换主题">
+                        🌙
+                    </button>
+                </div>
+            </header>
+
+            <!-- 聊天区域 -->
+            <div class="chat-container" id="chatContainer">
+                <div class="messages" id="messages">
+                    <!-- 欢迎消息 -->
+                    <div class="message ai-message">
+                        <div class="avatar">🤖</div>
+                        <div class="content">
+                            <div class="text">你好！我是你的 AI 学习助手 🎓
+
+我可以帮你：
+• 解答各学科问题
+• 梳理知识点和概念
+• 提供学习建议和方法
+
+请先选择科目，然后开始提问吧！
+
+💡 提示：使用「复习回顾」功能可以巩固已学知识哦～</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <footer class="input-area">
+                <div class="current-subject" id="currentSubject">
+                    当前科目：<span>通用</span>
+                </div>
+                <div class="input-wrapper">
+                    <textarea
+                        id="userInput"
+                        placeholder="输入你的问题..."
+                        rows="1"
+                    ></textarea>
+                    <button id="sendBtn" class="send-btn">
+                        <span>发送</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-tips">按 Enter 发送，Shift + Enter 换行</div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- 复习回顾弹窗 -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content review-modal">
+            <div class="modal-header">
+                <h3>🧠 复习回顾</h3>
+                <button class="close-modal" id="closeReview">×</button>
+            </div>
+            <div class="review-body">
+                <!-- 步骤1：选择时间范围 -->
+                <div class="review-step" id="reviewStep1">
+                    <p class="review-intro">选择要复习的时间范围：</p>
+                    <div class="time-options" id="timeOptions">
+                        <button class="time-btn" data-time="1h">⏰ 最近1小时</button>
+                        <button class="time-btn" data-time="today">📅 今天</button>
+                        <button class="time-btn" data-time="yesterday">📆 昨天</button>
+                        <button class="time-btn" data-time="week">📆 近一周</button>
+                        <button class="time-btn" data-time="all">📚 所有历史</button>
+                    </div>
+                    <div class="review-summary" id="reviewSummary"></div>
+                </div>
+
+                <!-- 步骤2：答题 -->
+                <div class="review-step hidden" id="reviewStep2">
+                    <div class="question-header">
+                        <span class="question-num" id="questionNum">第 1 题</span>
+                        <span class="question-progress" id="questionProgress">1/5</span>
+                    </div>
+                    <div class="question-content" id="questionContent"></div>
+                    <div class="answer-section" id="answerSection">
+                        <textarea id="reviewAnswer" placeholder="在这里输入你的答案..." rows="4"></textarea>
+                        <button class="submit-answer-btn" id="submitAnswer">提交答案</button>
+                    </div>
+                    <div class="answer-result hidden" id="answerResult"></div>
+                    <div class="review-nav hidden" id="reviewNav">
+                        <button class="next-question-btn" id="nextQuestion">下一题 →</button>
+                        <button class="finish-review-btn hidden" id="finishReview">完成复习</button>
+                    </div>
+                </div>
+
+                <!-- 步骤3：完成 -->
+                <div class="review-step hidden" id="reviewStep3">
+                    <div class="review-complete">
+                        <div class="complete-icon">🎉</div>
+                        <h4>复习完成！</h4>
+                        <div class="review-result-summary" id="reviewResultSummary"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 学习建议弹窗 -->
+    <div class="modal" id="suggestionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📊 学习建议</h3>
+                <button class="close-modal" id="closeModal">×</button>
+            </div>
+            <div class="modal-body" id="suggestionContent">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loading">
+        <div class="loading-spinner"></div>
+        <p>AI 正在思考...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
